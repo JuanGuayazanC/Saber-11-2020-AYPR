@@ -16,7 +16,7 @@ def lecach():
 
 def matriz(listss):
     mt=[s.split(",") for s in listss]
-
+    return mt
     
 
 def genero(listado):
@@ -28,7 +28,9 @@ def genero(listado):
             muj=muj+1
         else:
             hom=hom+1
-        return hom,muj
+    return hom,muj
+
+
 
 
 def partir_dos(lista):
@@ -45,7 +47,6 @@ def partir_dos(lista):
         der = partir_dos(der)
         nueva = mezclar_ord(izq,der)
         return nueva
-    
 def mezclar_ord(izq, der):
     """ mezcla de manera ordenada dos listas ordenadas
     (list,list) -> list
@@ -62,52 +63,40 @@ def mezclar_ord(izq, der):
         else:
             nueva.append(der[j])
             j += 1
-
     if i < long_i:
         nueva += izq[i:]
     if j < long_j:
         nueva.extend(der[j:])
     return nueva
 
-
-def resultados(lista):
-    ordenadas=[]
-    primera=lista[0]
-    for i in range(len(lista)):
-        for i in lista:
-            if i<primera:
-                primera=i
-        ordenadas.append(primera)
-        print(ordenadas)
-
-
-def numero(lista):
-    """Determina la cantidad total de estudiantes de cada pais
-    """
-    num=[fila[1] for fila in lista]
-
 def paises(datos):
     """ Listado de países ordenado alfabéticamente con cantidad total de estudiantes de cada país
     (list)
     """
     pai = [sub[1] for sub in datos]
-    pai = partir_dos(pai)
-    print(pai)
-    paisinrep = []
-    for i in range(len(pai)-1):
-        if pai[i] != pai[i+1]:
-            paisinrep.append(pai[i+1])
+    paireal = pai[1:]
+    paiord = partir_dos(paireal)
+    paisinrep = [paiord[0]]
+    for i in range(len(paiord)-1):
+        if paiord[i] != paiord[i+1]:
+            paisinrep.append(paiord[i+1])
     num = []
-    n =0
-    for k in range(len(paisinrep)):
-        if pai[k] == pai[k+1]:
+    n = 1
+    for k in range(len(paireal)-1):
+        if paiord[k] == paiord[k+1]:
             n = n + 1
-        num.append(n)
+        else:
+            num.append(n)
+            n = 1
+    num.append(n)
     for s in range(len(num)):
         print(paisinrep[s] , num[s])
 
-    print(paisinrep)
-    print(num)
+
+
+
+
+
 def nacionalidad(datos):
     """ Determina listado a partir de una nacionalidad dada
     (list) -> list
@@ -121,21 +110,19 @@ def nacionalidad(datos):
 
 
 
-def bbinaria(lista,valor):
-    izquierda=0
-    derecha=len(lista)-1
 
-    while izquierda <= derecha:
-        medio=(izquierda+derecha)//2
-        valor_medio= lista[medio]
 
-        if valor_medio==valor:
-            return medio
-        elif valor_medio < valor:
-            izquierda=medio+1
-        else:
-            derecha=medio-1
-    return -1
+def nac(lista):
+    pai = [sub[1] for sub in lista]
+    return pai
+
+def busqueda(lista,valor):
+    arreglo=[]
+    for i in range(len(lista)):
+        if lista[i]==valor:
+            arreglo.append(lista[i])
+
+    return arreglo            
 
 def puntaje(lista):
     lec = [fila[74] for fila in lista]
@@ -150,43 +137,44 @@ def ordenar(lista):
                 lista[j+1]=temp
         return lista    
 
-def libros(lista):
-    lib= [fila[28] for fila in lista]
-    return lib
 
-def orlib(lista):
-    lis=[]
-    for i in range(len(lista)):
-        if lis[i]=="0 A 10 LIBROS":
-            lis.append(i)
-        if lis[i]=="11 A 25 LIBROS":
-            lis.append(i)
-        if lis[i]=="26 A 100 LIBROS":
-            lis.append(i)
-        
-def bbin(lista,valor):
-    izquierda=0
-    derecha=len(lista)-1
 
-    while izquierda <= derecha:
-        medio=(izquierda+derecha)//2
-        valor_medio= lista[medio]
 
-        if valor_medio==valor:
-            return medio
-        elif valor_medio < valor:
-            izquierda=medio+1
+def cuatro(datos):
+    """ Listado ordenado de cantidad de estudiantes agrupados por cantidad de libros en casa.
+    """
+    lib = [sub[28] for sub in datos]
+    libreal = lib[1:]
+    libord = partir_dos(libreal)
+    libsinrep = [libord[0]]
+    for i in range(len(libord)-1):
+        if libord[i] != libord[i+1]:
+            libsinrep.append(libord[i+1])
+    num = []
+    n = 1
+    for k in range(len(libreal)-1):
+        if libord[k] == libord[k+1]:
+            n = n + 1
         else:
-            derecha=medio-1
-    return -1
+            num.append(n)
+            n = 1
+    num.append(n)
+    for s in range(len(num)):
+        print(libsinrep[s] , num[s])
 
-def leccrit(lista):
-    n=[fila[59] for fila in lista]
-    return n
+
+
+
+
+def plec(lista):
+    lectura = [columna[1] for columna in lista]
+    return lectura
+
 
     
 def main():
-    lista=lecach()
+    m=lecach()
+    lista=matriz(m)
     o=6
     while o!=0:
         print("Elija entre las siguientes opciones:")
@@ -203,24 +191,24 @@ def main():
             print("Cantidad mujeres",mujeres)
 
         elif o==2:
-            s=partir_dos(lista)
-            print(s)
+            n=paises(lista)
+            print(n)
         elif o==3:
             val=input("Seleccione un pais: ")
-            n=bbinaria(lista,val)
-            d=puntaje(n)
-            z=ordenar(d)
-            print(z)
+            d=nac(lista)
+            n=busqueda(d,val)
+            z=ordenar(n)
+            print(n)
 
         elif o==4:
-           a=libros(lista)
-           b=orlib(lista)
-           print(b)
+           a=cuatro(lista)
+           print(a)
            
         elif o==5:
             valor=input("Escriba la ciudad de la cual se desea saber la informacion")
-            q=leccrit(lista)
-            p=bbin(q,valor)
+            w=plec(lista)
+            q=busqueda(lista,valor)
+            
             
 main()       
             
