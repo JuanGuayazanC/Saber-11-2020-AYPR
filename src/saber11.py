@@ -61,8 +61,8 @@ def menu(datos):
     while o != 0:
         print("Por favor elegir entre las siguientes opciones")
         print("0. Finalizar")
-        print("1.  Cantidad de estudiantes hombres y cantidad de estudiantes mujeres total")
-        print("2.Listado de países ordenado alfabéticamente con cantidad total de estudiantes de cada pais que presentaron la prueba.")
+        print("1. Cantidad de estudiantes hombres y cantidad de estudiantes mujeres total")
+        print("2. Listado de países ordenado alfabéticamente con cantidad total de estudiantes de cada pais que presentaron la prueba.")
         print("3. Listado de estudiantes de una nacionalidad dada ordenado por puntaje total de mayor a menor")
         print("4. Listado ordenado de cantidad de estudiantes agrupados por cantidad de libros en casa")
         print("5. Listado de estudiantes ordenado numéricamente de menor a mayor por puntaje en lectura crítica de una ciudad en particular.")
@@ -75,10 +75,10 @@ def menu(datos):
             paises(datos)
         elif o == 3:
             nacionalidad(datos)
-        #elif o == 4:
-
-        #elif o == 5:
-
+        elif o == 4:
+            libros(datos)
+        elif o == 5:
+            puntaje(datos)
     print("Gracias")
 def genero(datos):
     """ Cantidad de estudiantes hombres y cantidad de estudiantes mujeres total
@@ -98,36 +98,60 @@ def paises(datos):
     (list)
     """
     pai = [sub[1] for sub in datos]
-    paisinrep = []
-    for i in range(len(pai)-1):
-        if pai[i] != pai[i+1]:
-            paisinrep.append(pai[i+1])
-    paisinrep = partir_dos(paisinrep)
+    paireal = pai[1:]
+    paiord = partir_dos(paireal)
+    paisinrep = [paiord[0]]
+    for i in range(len(paiord)-1):
+        if paiord[i] != paiord[i+1]:
+            paisinrep.append(paiord[i+1])
     num = []
-    for k in range(len(paisinrep)):
-        n =0
-        for l in range(len(pai)):
-            if paisinrep[k] == pai[l]:
-                n = n + 1
-        num.append(n)
+    n = 1
+    for k in range(len(paireal)-1):
+        if paiord[k] == paiord[k+1]:
+            n = n + 1
+        else:
+            num.append(n)
+            n = 1
+    num.append(n)
     for s in range(len(num)):
         print(paisinrep[s] , num[s])
-        
-    print(paisinrep)
-    print(num)
 def nacionalidad(datos):
     """ Determina listado a partir de una nacionalidad dada
     (list) -> list
     """
-    pai = [sub[1] for sub in datos]
-    nac = input("Ingrese el pais de origen (SIN TILDES)")
-    si =[]
-    for i in range(len(datos)):
-        if nac == pai[i][1]:
-            for a in range(0,80):
-                list(si.append(pai[i][a]))
-
-        
+    nac = input("Ingrese el país de origen (SIN TILDES): ")
+    pun = [sub[59] for sub in datos if sub[1] == nac]
+    punord = partir_dos(pun)
+    print(punord)
+def libros(datos):
+    """Listado ordenado de cantidad de estudiantes agrupados por cantidad de libros en casa
+    (list)  -> list
+    """
+    lib = [fila[28] for fila in datos]
+    libreal = lib[1:]
+    libord = partir_dos(libreal)
+    libsinrep = [libord[0]]
+    for i in range(len(libord)-1):
+        if libord[i] != libord[i+1]:
+            libsinrep.append(libord[i+1])
+    num = []
+    n = 1
+    for k in range(len(libreal)-1):
+        if libord[k] == libord[k+1]:
+            n = n + 1
+        else:
+            num.append(n)
+            n = 1
+    num.append(n)
+    for s in range(len(num)):
+        print(libsinrep[s] , num[s])
+def puntaje(datos):
+    """ Listado de estudiantes ordenado numéricamente de menor a mayor por puntaje en lectura crítica de una ciudad en particular.
+    """
+    ciudad = input("Ingrese la ciudad (SIN TILDES): ")
+    pun = [fila[59] for fila in datos if fila[1] == ciudad]
+    punord = partir_dos(pun)
+    print(punord)
 def main():
     lista = lecach()
     tabla = matriz(lista)
