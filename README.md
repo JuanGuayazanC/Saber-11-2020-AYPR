@@ -10,7 +10,7 @@ Implementacion de sistema que permite procesar y analizar información del exame
 
 CLAUDIA PATRICIA CASTAÑEDA BERMUDEZ
 - LAURA VALENTINA TORRES CÁRDENAS → [laura.torres-c@mail.escuelaing.edu.co](mailto:laura.torres-c@mail.escuelaing.edu.co) 
-- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JSGC-ECI) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)
+- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)
 
 Algoritmos y Programación (ISIS AYPR-62 LEC y AYPR-6201 LAB)   
 Decanatura Ingeniería de Sistemas → Centro de Estudios de Fundamentos de Computación    
@@ -58,7 +58,7 @@ Escuela Colombiana de Ingeniería Julio Garavito
 ### Clonar el repositorio
 
 ```bash
-git clone https://github.com/JSGC-ECI/Saber-11-2020-AYPR.git
+git clone https://github.com/JuanGuayazanC/Saber-11-2020-AYPR.git
 ```
 
 ### Requisitos
@@ -115,11 +115,11 @@ Este proyecto fue validado manualmente en clase mediante múltiples casos de pru
 
 ## 📊 Estadísticas del Repositorio
 
-![Lenguaje principal](https://img.shields.io/github/languages/top/JSGC-ECI/Saber-11-2020-AYPR?style=flat-square)
-![Tamaño del repositorio](https://img.shields.io/github/repo-size/JSGC-ECI/Saber-11-2020-AYPR?style=flat-square)
-![Stars](https://img.shields.io/github/stars/JSGC-ECI/Saber-11-2020-AYPR?style=flat-square)
-![Forks](https://img.shields.io/github/forks/JSGC-ECI/Saber-11-2020-AYPR?style=flat-square)
-![Issues abiertas](https://img.shields.io/github/issues/JSGC-ECI/Saber-11-2020-AYPR?style=flat-square)
+![Lenguaje principal](https://img.shields.io/github/languages/top/JuanGuayazanC/Saber-11-2020-AYPR?style=flat-square)
+![Tamaño del repositorio](https://img.shields.io/github/repo-size/JuanGuayazanC/Saber-11-2020-AYPR?style=flat-square)
+![Stars](https://img.shields.io/github/stars/JuanGuayazanC/Saber-11-2020-AYPR?style=flat-square)
+![Forks](https://img.shields.io/github/forks/JuanGuayazanC/Saber-11-2020-AYPR?style=flat-square)
+![Issues abiertas](https://img.shields.io/github/issues/JuanGuayazanC/Saber-11-2020-AYPR?style=flat-square)
 
 ---
 
