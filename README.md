@@ -47,6 +47,8 @@ Escuela Colombiana de Ingeniería Julio Garavito
 
 ## ⚙️ Tecnologías
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+
 * Lenguaje: `Python`
 * Herramientas: `Editor de texto`, `Terminal`
 * No se usaron librerías externas
