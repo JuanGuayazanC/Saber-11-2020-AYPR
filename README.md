@@ -12,8 +12,8 @@ CLAUDIA PATRICIA CASTAÑEDA BERMUDEZ
 - LAURA VALENTINA TORRES CÁRDENAS → [laura.torres-c@mail.escuelaing.edu.co](mailto:laura.torres-c@mail.escuelaing.edu.co)  
 - [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
 
-Algoritmos y Programación (ISIS AYPR-62 LEC y AYPR-6201 LAB)  
-Decanatura Ingeniería de Sistemas → Centro de Estudios de Fundamentos de Computación  
+Algoritmos y Programación (AYPR-62 LEC y AYPR-6201 LAB)  
+Decanatura Ingeniería de Sistemas (ISIS) → Centro de Estudios de Fundamentos de Computación  
 Ingeniería de Sistemas y Matemáticas  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2023-2  
