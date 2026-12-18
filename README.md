@@ -2,7 +2,7 @@
 
 > ⚠️ Estado: ***FINALIZADO*** Versión académica
 
-Programa en Python que lee los resultados del examen Saber 11 de 2020 y responde cinco consultas con búsquedas y ordenamientos propios.
+Programa en Python que lee los resultados del Saber 11 de 2020 y responde consultas desde un menú.
 
 ## El problema
 
@@ -10,15 +10,13 @@ El segundo proyecto de Algoritmos y Programación partía de los resultados de l
 
 ## La propuesta
 
-Un menú que se repite hasta elegir `0` y una función por consulta:
+El programa lee el archivo línea por línea, lo convierte en una matriz y ofrece un menú que se repite hasta elegir `0`, con una función por consulta. Los ordenamientos usan un *merge sort* escrito a mano (`partir_dos` y `mezclar_ord`).
 
 - **Género:** cantidad total de hombres y de mujeres.
 - **Países:** listado alfabético con la cantidad de estudiantes de cada nacionalidad.
-- **Nacionalidad:** estudiantes de un país, ordenados por puntaje global de mayor a menor.
+- **Nacionalidad:** puntajes de los estudiantes de un país.
 - **Libros en casa:** cantidad de estudiantes por rango de libros.
-- **Lectura crítica:** estudiantes de una ciudad, ordenados de menor a mayor por ese puntaje.
-
-Los ordenamientos usan *merge sort* (`partir_dos` y `mezclar_ord`) escrito a mano.
+- **Lectura crítica:** puntajes de lectura crítica de una ciudad.
 
 ## Tecnologías
 
@@ -27,12 +25,14 @@ Los ordenamientos usan *merge sort* (`partir_dos` y `mezclar_ord`) escrito a man
 ## Estructura del proyecto
 
 ```
-Saber-11-2020-AYPR/
-├── src/
-│   └── saber11.py   ← menú y consultas
-├── data/
-│   └── saber.csv    ← muestra de 49 estudiantes del conjunto de datos
-└── LICENSE
+📦 Saber-11-2020-AYPR
+ ┣ 📂 src/
+ ┃ ┗ 📜 saber11.py        # Menú, lectura del archivo y consultas
+ ┣ 📂 data/
+ ┃ ┗ 📊 saber.csv         # Muestra de 49 estudiantes del conjunto de datos
+ ┣ ⚙️ .gitignore          # Archivos que git ignora
+ ┣ 📄 LICENSE             # Licencia MIT
+ ┗ 📄 README.md           # Este archivo
 ```
 
 El historial muestra la evolución del programa: los dos avances, la entrega de diciembre de 2023 y la reescritura de 2024 con una función por consulta.
@@ -40,6 +40,8 @@ El historial muestra la evolución del programa: los dos avances, la entrega de 
 ## Requisitos
 
 - Python 3, sin dependencias externas.
+
+Probado con Python 3.14 en Windows 11, el 2026-12-18.
 
 ## Ejecución
 
@@ -51,26 +53,33 @@ python src/saber11.py
 
 ## Cómo se usa
 
-El programa pide primero el nombre del archivo (`data/saber.csv` o el CSV completo descargado de datos.gov.co) y luego muestra el menú:
+El programa pide el nombre del archivo (`data/saber.csv` o el CSV completo de datos.gov.co) y luego muestra el menú. Por ejemplo, la opción 2 con la muestra:
 
-```
+```text
 Digite nombre de archivo data/saber.csv
-1. Cantidad de estudiantes hombres y cantidad de estudiantes mujeres total
 ...
-Ingrese el numero con la opcion 1
-Cantidad hombres 22
-Cantidad mujeres 27
+Ingrese el numero con la opcion 2
+COLOMBIA 15
+ECUADOR 1
+GUATEMALA 1
+SUIZA 1
+VENEZUELA 31
 ```
 
-Los nombres de países y ciudades se escriben en mayúscula y sin tildes, como aparecen en el archivo.
+Los nombres de países se escriben en mayúscula y sin tildes, como aparecen en el archivo.
 
 ## Pruebas
 
-El repositorio no incluye pruebas unitarias; se probó ejecutando el menú con la muestra de `data/`.
+Este repositorio no tiene pruebas automatizadas.
 
 ## Estado y limitaciones conocidas
 
-- Las líneas se separan por comas, así que un campo con comas desplaza las columnas: con la muestra, la consulta de libros en casa mezcla valores de otra columna.
+Solo las consultas de género y de países dan resultados correctos con la muestra.
+
+- Las líneas se separan por comas, así que un campo con comas desplaza las columnas. Por eso la consulta de libros en casa mezcla valores de otra columna.
+- La consulta por nacionalidad imprime valores de otra columna en vez del puntaje global, y los ordena de menor a mayor como texto.
+- La consulta de lectura crítica filtra por nacionalidad y no por ciudad. Si no encuentra estudiantes, el *merge sort* recibe una lista vacía y el programa termina con `RecursionError`. Lo mismo pasa en la consulta por nacionalidad con un país que no está en el archivo.
+- Las consultas por nacionalidad y por ciudad imprimen solo los puntajes, sin identificar a los estudiantes.
 - No valida la opción del menú: una letra detiene el programa.
 
 ## Autores
